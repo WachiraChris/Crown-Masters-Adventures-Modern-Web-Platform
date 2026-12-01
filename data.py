@@ -180,3 +180,22 @@ CLIENTS = [
     ("Imara Asset Management", "imara-asset-management"), ("Joworld", "joworld"), ("Galaxy Pharma", "galaxy-pharma"),
     ("Broll", "broll"), ("Mogo", "mogo"), ("Masada Hotel", "masada-hotel"), ("Dunhill Consulting", "dunhill-consulting"),
 ]
+
+# Region page photos: openly licensed landscape photos from Wikimedia Commons (not client events).
+# Files live in photos/regions/<slug>.jpg; each is colour-graded to match the site, and the licences
+# require the credit line shown under the photo. "author" and "license" are filled from the file page.
+REGION_PHOTOS = {
+    "nairobi-kiambu-machakos-kajiado": {"caption": "Chania Falls near Thika, Kiambu", "author": "Hansueli Krapf", "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2013-01-22_09-19-22_Kenya_Central_-_Thika.jpg"},
+    "naivasha-nakuru-elementaita": {"caption": "Acacias on the shore of Lake Naivasha", "author": "Roma Neus", "license": "CC BY 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Kenya_2013._At_the_Lake_Naivasha._-_panoramio_%287%29.jpg"},
+    "muranga-sagana-nyeri-nyahururu": {"caption": "A waterfall in Aberdare National Park, near Nyeri", "author": "Nina R from Africa", "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Aberdare_National_Park%2C_Kenya_%2831518026186%29.jpg"},
+    "nanyuki-isiolo": {"caption": "The peaks of Mount Kenya"},
+    "mombasa-north-coast": {"caption": "Palms over Nyali Beach, Mombasa"},
+    "diani-south-coast": {"caption": "A beachfront garden at Diani"},
+    "kisumu-eldoret-western": {"caption": "The Lake Victoria shore at Kisumu"},
+    "baringo-bogoria": {"caption": "A hot spring and flamingos at Lake Bogoria"},
+    "tanzania-zanzibar": {"caption": "Nungwi beach, Zanzibar"},
+    "uganda": {"caption": "Lake Bunyonyi, south-western Uganda"},
+}

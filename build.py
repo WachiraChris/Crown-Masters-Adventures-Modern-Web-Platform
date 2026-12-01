@@ -6,7 +6,7 @@
 Output goes to ./site
 """
 import base64, hashlib, html, json, os, re, sys, shutil
-from data import DOMAIN, UPDATED, UPDATED_TEXT, BUSINESS as B, REGIONS, CORRECTIONS, CLIENTS
+from data import DOMAIN, UPDATED, UPDATED_TEXT, BUSINESS as B, REGIONS, CORRECTIONS, CLIENTS, REGION_PHOTOS
 
 PROD = "--production" in sys.argv
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
@@ -225,6 +225,8 @@ section{padding:clamp(48px,6vw,80px) 0}section.tight{padding:clamp(32px,4vw,48px
 @media (max-width:900px){.collage{aspect-ratio:16/11}.collage .ph:not(:first-child) figcaption{-webkit-line-clamp:2}}
 @media (max-width:900px) and (min-width:620px) and (orientation:landscape){.hero .collage{aspect-ratio:5/4}}
 @keyframes show-fill{from{width:0}to{width:100%}}
+.ph figcaption.credit{position:absolute;left:0;right:0;bottom:0;margin:0;border-radius:0;box-shadow:none;padding:28px 14px 9px;background:linear-gradient(to top,rgba(6,12,24,.78),transparent);color:rgba(255,255,255,.78);font-size:.72rem;line-height:1.45}
+.ph figcaption.credit span{display:block;color:#fff;font-size:.86rem;font-weight:600;margin-bottom:1px}.ph figcaption.credit a{color:inherit;text-decoration:underline;text-underline-offset:.15em}
 .ph.wide{aspect-ratio:16/9}.ph.tall{aspect-ratio:4/5}.ph.short{aspect-ratio:21/9}
 figure{margin:0}
 /* cards */
@@ -498,6 +500,21 @@ def photo(caption, cls=""):
                             f'<span class="wm" aria-hidden="true">Placeholder</span><figcaption><b>Placeholder. Photo to supply:</b> {E(caption)}</figcaption></figure>')
                 return f'<figure class="ph has-img {cls}"><img src="{src}" alt="{E(caption[:1].upper() + caption[1:])}" loading="lazy" decoding="async"></figure>'
     return f'<figure class="ph {cls}" role="img" aria-label="Photo placeholder: {E(caption)}">{MTN}<figcaption><b>Photo to supply:</b> {E(caption)}</figcaption></figure>'
+
+LICENCE_URLS = {"CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/", "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
+                "CC BY-SA 2.0": "https://creativecommons.org/licenses/by-sa/2.0/", "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
+                "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/", "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/"}
+
+def region_photo(r):
+    """Landscape photo of the region with the credit line its licence requires; falls back to a photo slot."""
+    p = REGION_PHOTOS.get(r["slug"], {})
+    if not p.get("author") or not os.path.exists(os.path.join(PHOTO_DIR, "regions", r["slug"] + ".jpg")):
+        return photo(f"a team event at a venue in {r['short']}")
+    lic = p["license"]
+    lic_html = f'<a href="{LICENCE_URLS[lic]}" rel="noopener noreferrer license" target="_blank">{E(lic)}</a>' if lic in LICENCE_URLS else E(lic)
+    return (f'<figure class="ph has-img region-ph"><img src="__ASSETS__photos/regions/{r["slug"]}.jpg" alt="{E(p["caption"])}" loading="lazy" decoding="async">'
+            f'<figcaption class="credit"><span>{E(p["caption"])}</span> Photo: <a href="{E(p["source"])}" rel="noopener noreferrer" target="_blank">{E(p["author"])}</a>, '
+            f'{lic_html}, via Wikimedia Commons, colour adjusted</figcaption></figure>')
 
 def confirm(text):
     return f'<p class="confirm"><span><b>To confirm with client:</b> {text}</span></p>'
@@ -1178,7 +1195,7 @@ def region_page(r):
 <div class="answer"><p>{B['name']} books and runs team building events at {r['count']} venues in {E(r['name'])}, {E(r['travel'])} from Nairobi. {E(r['intro'])}</p></div>
 <div class="tags"><span class="tag">{E(TRIP[r['trip']])}</span><span class="tag">{E(r['setting'])}</span><span class="tag">Towns: {E(', '.join(r['towns']))}</span></div>
 <div class="actions"><a class="btn btn-gold" href="{link('/contact-us/#quote', here)}" data-ev="cta_region">Get venue options</a><a class="btn btn-line" href="{link('/venues/', here)}">All regions</a></div></div>
-{photo(f"a team event at a venue in {r['short']}")}
+{region_photo(r)}
 </div></section>
 <section><div class="wrap">
 <h2>{r['count']} venues in {E(r['name'])}</h2>
