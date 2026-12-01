@@ -972,7 +972,7 @@ def team_building(here):
 <section><div class="wrap">
 <h2>Photos and video from past events</h2>
 <p class="muted">Hosted on this site, so visitors stay here instead of leaving for Facebook or YouTube.</p>
-<div class="grid3" style="margin-top:20px">{photo("teams in a chain game on an open field")}{photo("a team photo at the end of the day")}{photo("teams solving a hands-joined challenge on a lawn")}</div>
+<div class="grid3" style="margin-top:20px">{photo("teams in a chain game on an open field")}{photo("a team photo at the end of the day")}{photo("colleagues linking hands in a problem-solving game")}</div>
 </div></section>
 
 {faq_block(TB_FAQ)}
@@ -1039,7 +1039,7 @@ add("/team-building/indoor/", lambda here: sub_page(here, "Indoor team building"
     [("Can you run team building in our own office?", "Yes. A boardroom or open-plan area with the furniture moved back is usually enough for groups of up to about 30; for more people we suggest a hotel hall."),
      ("How long is an indoor session?", "From about two hours for a focused session to a full day with lunch at a venue."),
      ("Is indoor team building cheaper?", "Usually, because there is no venue hire or transport if you use your own space. We quote it per session.")],
-    "teams solving a hands-joined challenge on a lawn", stype="Indoor team building"))
+    "three colleagues linking arms to solve a puzzle", stype="Indoor team building"))
 
 add("/team-building/outdoor-adventure/", lambda here: sub_page(here, "Outdoor and adventure team building",
     "Outdoor & Adventure Team Building in Kenya | Crown Masters",
@@ -1057,7 +1057,7 @@ add("/team-building/outdoor-adventure/", lambda here: sub_page(here, "Outdoor an
     [("What is the best place for adventure team building near Nairobi?", "Sagana, about two hours north of Nairobi, is the best-known option for rafting and river activities. Naivasha and Hell's Gate are popular for cycling and walking."),
      ("Do staff need to be fit for outdoor team building?", "No. Activities are chosen for the whole group, and every team challenge has roles that suit people who prefer to take it easy."),
      ("What happens if it rains?", "We plan an indoor or covered fallback at every venue, and adjust the timings on the day.")],
-    "a large team lined up in rows for an outdoor game", stype="Outdoor team building"))
+    "a high-five game between colleagues", stype="Outdoor team building"))
 
 add("/team-building/virtual-hybrid/", lambda here: sub_page(here, "Virtual and hybrid team building",
     "Virtual & Hybrid Team Building | Crown Masters Adventures",
@@ -1333,7 +1333,7 @@ def wellness(here):
 {confirm("Wellness days and ergonomics talks are proposed in the blueprint. Confirm what the client delivers before publishing.")}
 <div class="answer"><p>A corporate wellness day brings health activities to your office for a day or half day: group workouts led by our trainers, fitness tests for each participant and nutrition guidance, arranged around your team's working hours.</p></div>
 <div class="actions"><a class="btn btn-gold" href="{link('/corporate-fitness/#book', here)}">Plan a wellness day</a></div></div>
-{photo("a group stretching session in team colours")}
+{photo("colleagues dancing during a group warm-up")}
 </div></section>
 <section class="band"><div class="wrap">
 <h2>What a wellness day can include</h2>
@@ -1367,7 +1367,7 @@ ARTICLES = [
 ]
 
 GUIDE_PHOTOS = {  # photo shown on each guide's card on the guides page
-    "/blog/plan-team-building-event-kenya/": "a large team photo on a sports field",
+    "/blog/plan-team-building-event-kenya/": "teammates' trainers in a huddle circle",
     "/blog/team-building-venues-near-nairobi/": "buses parked ready to take a team to the venue",
     "/blog/choose-team-building-company-kenya/": "a facilitator leading a group with arms raised",
     "/blog/team-building-budget-kenya/": "a big group exercising together on a sports field",
@@ -1520,7 +1520,7 @@ def about(here):
 <div><h1>About {B['name']}</h1>
 <div class="answer"><p>{B['name']} is a corporate team building company based at {E(B['street'])}, Nairobi. We plan and facilitate team building events, book venues across Kenya, Tanzania and Uganda, run corporate fitness programmes, and arrange group transport, getaways and expeditions.</p></div>
 {confirm("Add the year the company started, the founder's name and story, and the size of the team. Google and AI assistants weigh who is behind a business when deciding whom to recommend.")}</div>
-{photo("a Crown Masters facilitator leading a large group warm-up")}
+{photo("a Crown Masters host leading the day with a microphone")}
 </div></section>
 <section class="band"><div class="wrap grid3">
 <div><h2>What we believe</h2><p>A team building day should change something at work on Monday. That is why every programme starts with a goal and ends with a debrief.</p></div>
