@@ -203,5 +203,6 @@ REGION_PHOTOS = {
         "source": "https://commons.wikimedia.org/wiki/File:Flickr_-_Rainbirder_-_Born_of_Fire.jpg"},
     "tanzania-zanzibar": {"caption": "Nungwi beach, Zanzibar", "author": "Moongateclimber", "license": "CC BY 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Nungwi_%282010-011-1318-T%29.jpg"},
-    "uganda": {"caption": "Lake Bunyonyi, south-western Uganda"},
+    "uganda": {"caption": "Lake Bunyonyi, south-western Uganda", "author": "Branimir Mlaki\u0107", "license": "CC BY 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Lake_Bunyonyi%2C_Uganda%2C_August_2006_-_panoramio.jpg"},
 }

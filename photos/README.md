@@ -37,3 +37,7 @@ To replace a photo, save a landscape image (at least 1600 px wide) under the sam
 | `teams-in-a-chain-game-on-an-open-field.jpg` | teams in a chain game on an open field | supplied |
 | `teams-playing-a-partner-game-on-a-garden-law.jpg` | teams playing a partner game on a garden lawn | supplied |
 | `three-colleagues-linking-arms-to-solve-a-puz.jpg` | three colleagues linking arms to solve a puzzle | supplied |
+
+## Region photos
+
+`photos/regions/` holds one landscape photo per venue region, from Wikimedia Commons under Creative Commons licences (not client events). Each is shown with the caption, author, licence and source the licence requires; those details are in `REGION_PHOTOS` in `data.py`. They carry the same colour grade as the rest of the site. The Uganda photo is a 500 px copy and can be swapped for a sharper version of the same file.
