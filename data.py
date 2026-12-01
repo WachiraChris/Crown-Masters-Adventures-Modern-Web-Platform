@@ -180,3 +180,29 @@ CLIENTS = [
     ("Imara Asset Management", "imara-asset-management"), ("Joworld", "joworld"), ("Galaxy Pharma", "galaxy-pharma"),
     ("Broll", "broll"), ("Mogo", "mogo"), ("Masada Hotel", "masada-hotel"), ("Dunhill Consulting", "dunhill-consulting"),
 ]
+
+# Region page photos: openly licensed landscape photos from Wikimedia Commons (not client events).
+# Files live in photos/regions/<slug>.jpg; each is colour-graded to match the site, and the licences
+# require the credit line shown under the photo. "author" and "license" are filled from the file page.
+REGION_PHOTOS = {
+    "nairobi-kiambu-machakos-kajiado": {"caption": "Chania Falls near Thika, Kiambu", "author": "Hansueli Krapf", "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2013-01-22_09-19-22_Kenya_Central_-_Thika.jpg"},
+    "naivasha-nakuru-elementaita": {"caption": "Acacias on the shore of Lake Naivasha", "author": "Roma Neus", "license": "CC BY 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Kenya_2013._At_the_Lake_Naivasha._-_panoramio_%287%29.jpg"},
+    "muranga-sagana-nyeri-nyahururu": {"caption": "A waterfall in Aberdare National Park, near Nyeri", "author": "Nina R from Africa", "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Aberdare_National_Park%2C_Kenya_%2831518026186%29.jpg"},
+    "nanyuki-isiolo": {"caption": "The peaks of Mount Kenya", "author": "Ronnie Robert", "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Mount_Kenya_early_afternoon_view.jpg"},
+    "mombasa-north-coast": {"caption": "Palms over Nyali Beach, Mombasa", "author": "CT Cooper", "license": "CC BY 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Nyali_Beach_from_the_Reef_Hotel_during_high_tide_in_Mombasa%2C_Kenya_44.jpg"},
+    "diani-south-coast": {"caption": "A beachfront garden at Diani", "author": "Roma Neus", "license": "CC BY 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Diani_Beach_2013_-_panoramio_%284%29.jpg"},
+    "kisumu-eldoret-western": {"caption": "The Lake Victoria shore at Kisumu", "author": "Yashvi1919", "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Lake_Victoria_as_visible_from_Kisumu_City.jpg"},
+    "baringo-bogoria": {"caption": "A hot spring and flamingos at Lake Bogoria", "author": "Steve Garvie", "license": "CC BY-SA 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Flickr_-_Rainbirder_-_Born_of_Fire.jpg"},
+    "tanzania-zanzibar": {"caption": "Nungwi beach, Zanzibar", "author": "Moongateclimber", "license": "CC BY 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Nungwi_%282010-011-1318-T%29.jpg"},
+    "uganda": {"caption": "Lake Bunyonyi, south-western Uganda", "author": "Branimir Mlaki\u0107", "license": "CC BY 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Lake_Bunyonyi%2C_Uganda%2C_August_2006_-_panoramio.jpg"},
+}

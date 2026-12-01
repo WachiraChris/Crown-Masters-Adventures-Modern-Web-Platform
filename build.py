@@ -6,7 +6,7 @@
 Output goes to ./site
 """
 import base64, hashlib, html, json, os, re, sys, shutil
-from data import DOMAIN, UPDATED, UPDATED_TEXT, BUSINESS as B, REGIONS, CORRECTIONS, CLIENTS
+from data import DOMAIN, UPDATED, UPDATED_TEXT, BUSINESS as B, REGIONS, CORRECTIONS, CLIENTS, REGION_PHOTOS
 
 PROD = "--production" in sys.argv
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
@@ -225,6 +225,8 @@ section{padding:clamp(48px,6vw,80px) 0}section.tight{padding:clamp(32px,4vw,48px
 @media (max-width:900px){.collage{aspect-ratio:16/11}.collage .ph:not(:first-child) figcaption{-webkit-line-clamp:2}}
 @media (max-width:900px) and (min-width:620px) and (orientation:landscape){.hero .collage{aspect-ratio:5/4}}
 @keyframes show-fill{from{width:0}to{width:100%}}
+.ph figcaption.credit{position:absolute;left:0;right:0;bottom:0;margin:0;border-radius:0;box-shadow:none;padding:28px 14px 9px;background:linear-gradient(to top,rgba(6,12,24,.78),transparent);color:rgba(255,255,255,.78);font-size:.72rem;line-height:1.45}
+.ph figcaption.credit span{display:block;color:#fff;font-size:.86rem;font-weight:600;margin-bottom:1px}.ph figcaption.credit a{color:inherit;text-decoration:underline;text-underline-offset:.15em}
 .ph.wide{aspect-ratio:16/9}.ph.tall{aspect-ratio:4/5}.ph.short{aspect-ratio:21/9}
 figure{margin:0}
 /* cards */
@@ -498,6 +500,21 @@ def photo(caption, cls=""):
                             f'<span class="wm" aria-hidden="true">Placeholder</span><figcaption><b>Placeholder. Photo to supply:</b> {E(caption)}</figcaption></figure>')
                 return f'<figure class="ph has-img {cls}"><img src="{src}" alt="{E(caption[:1].upper() + caption[1:])}" loading="lazy" decoding="async"></figure>'
     return f'<figure class="ph {cls}" role="img" aria-label="Photo placeholder: {E(caption)}">{MTN}<figcaption><b>Photo to supply:</b> {E(caption)}</figcaption></figure>'
+
+LICENCE_URLS = {"CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/", "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
+                "CC BY-SA 2.0": "https://creativecommons.org/licenses/by-sa/2.0/", "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
+                "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/", "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/"}
+
+def region_photo(r):
+    """Landscape photo of the region with the credit line its licence requires; falls back to a photo slot."""
+    p = REGION_PHOTOS.get(r["slug"], {})
+    if not p.get("author") or not os.path.exists(os.path.join(PHOTO_DIR, "regions", r["slug"] + ".jpg")):
+        return photo(f"a team event at a venue in {r['short']}")
+    lic = p["license"]
+    lic_html = f'<a href="{LICENCE_URLS[lic]}" rel="noopener noreferrer license" target="_blank">{E(lic)}</a>' if lic in LICENCE_URLS else E(lic)
+    return (f'<figure class="ph has-img region-ph"><img src="__ASSETS__photos/regions/{r["slug"]}.jpg" alt="{E(p["caption"])}" loading="lazy" decoding="async">'
+            f'<figcaption class="credit"><span>{E(p["caption"])}</span> Photo: <a href="{E(p["source"])}" rel="noopener noreferrer" target="_blank">{E(p["author"])}</a>, '
+            f'{lic_html}, via Wikimedia Commons, colour adjusted</figcaption></figure>')
 
 def confirm(text):
     return f'<p class="confirm"><span><b>To confirm with client:</b> {text}</span></p>'
@@ -972,7 +989,7 @@ def team_building(here):
 <section><div class="wrap">
 <h2>Photos and video from past events</h2>
 <p class="muted">Hosted on this site, so visitors stay here instead of leaving for Facebook or YouTube.</p>
-<div class="grid3" style="margin-top:20px">{photo("teams in a chain game on an open field")}{photo("a team photo at the end of the day")}{photo("teams solving a hands-joined challenge on a lawn")}</div>
+<div class="grid3" style="margin-top:20px">{photo("teams in a chain game on an open field")}{photo("a team photo at the end of the day")}{photo("colleagues linking hands in a problem-solving game")}</div>
 </div></section>
 
 {faq_block(TB_FAQ)}
@@ -1039,7 +1056,7 @@ add("/team-building/indoor/", lambda here: sub_page(here, "Indoor team building"
     [("Can you run team building in our own office?", "Yes. A boardroom or open-plan area with the furniture moved back is usually enough for groups of up to about 30; for more people we suggest a hotel hall."),
      ("How long is an indoor session?", "From about two hours for a focused session to a full day with lunch at a venue."),
      ("Is indoor team building cheaper?", "Usually, because there is no venue hire or transport if you use your own space. We quote it per session.")],
-    "teams solving a hands-joined challenge on a lawn", stype="Indoor team building"))
+    "three colleagues linking arms to solve a puzzle", stype="Indoor team building"))
 
 add("/team-building/outdoor-adventure/", lambda here: sub_page(here, "Outdoor and adventure team building",
     "Outdoor & Adventure Team Building in Kenya | Crown Masters",
@@ -1057,7 +1074,7 @@ add("/team-building/outdoor-adventure/", lambda here: sub_page(here, "Outdoor an
     [("What is the best place for adventure team building near Nairobi?", "Sagana, about two hours north of Nairobi, is the best-known option for rafting and river activities. Naivasha and Hell's Gate are popular for cycling and walking."),
      ("Do staff need to be fit for outdoor team building?", "No. Activities are chosen for the whole group, and every team challenge has roles that suit people who prefer to take it easy."),
      ("What happens if it rains?", "We plan an indoor or covered fallback at every venue, and adjust the timings on the day.")],
-    "a large team lined up in rows for an outdoor game", stype="Outdoor team building"))
+    "a high-five game between colleagues", stype="Outdoor team building"))
 
 add("/team-building/virtual-hybrid/", lambda here: sub_page(here, "Virtual and hybrid team building",
     "Virtual & Hybrid Team Building | Crown Masters Adventures",
@@ -1178,7 +1195,7 @@ def region_page(r):
 <div class="answer"><p>{B['name']} books and runs team building events at {r['count']} venues in {E(r['name'])}, {E(r['travel'])} from Nairobi. {E(r['intro'])}</p></div>
 <div class="tags"><span class="tag">{E(TRIP[r['trip']])}</span><span class="tag">{E(r['setting'])}</span><span class="tag">Towns: {E(', '.join(r['towns']))}</span></div>
 <div class="actions"><a class="btn btn-gold" href="{link('/contact-us/#quote', here)}" data-ev="cta_region">Get venue options</a><a class="btn btn-line" href="{link('/venues/', here)}">All regions</a></div></div>
-{photo(f"a team event at a venue in {r['short']}")}
+{region_photo(r)}
 </div></section>
 <section><div class="wrap">
 <h2>{r['count']} venues in {E(r['name'])}</h2>
@@ -1333,7 +1350,7 @@ def wellness(here):
 {confirm("Wellness days and ergonomics talks are proposed in the blueprint. Confirm what the client delivers before publishing.")}
 <div class="answer"><p>A corporate wellness day brings health activities to your office for a day or half day: group workouts led by our trainers, fitness tests for each participant and nutrition guidance, arranged around your team's working hours.</p></div>
 <div class="actions"><a class="btn btn-gold" href="{link('/corporate-fitness/#book', here)}">Plan a wellness day</a></div></div>
-{photo("a group stretching session in team colours")}
+{photo("colleagues dancing during a group warm-up")}
 </div></section>
 <section class="band"><div class="wrap">
 <h2>What a wellness day can include</h2>
@@ -1367,7 +1384,7 @@ ARTICLES = [
 ]
 
 GUIDE_PHOTOS = {  # photo shown on each guide's card on the guides page
-    "/blog/plan-team-building-event-kenya/": "a large team photo on a sports field",
+    "/blog/plan-team-building-event-kenya/": "teammates' trainers in a huddle circle",
     "/blog/team-building-venues-near-nairobi/": "buses parked ready to take a team to the venue",
     "/blog/choose-team-building-company-kenya/": "a facilitator leading a group with arms raised",
     "/blog/team-building-budget-kenya/": "a big group exercising together on a sports field",
@@ -1520,7 +1537,7 @@ def about(here):
 <div><h1>About {B['name']}</h1>
 <div class="answer"><p>{B['name']} is a corporate team building company based at {E(B['street'])}, Nairobi. We plan and facilitate team building events, book venues across Kenya, Tanzania and Uganda, run corporate fitness programmes, and arrange group transport, getaways and expeditions.</p></div>
 {confirm("Add the year the company started, the founder's name and story, and the size of the team. Google and AI assistants weigh who is behind a business when deciding whom to recommend.")}</div>
-{photo("a Crown Masters facilitator leading a large group warm-up")}
+{photo("a Crown Masters host leading the day with a microphone")}
 </div></section>
 <section class="band"><div class="wrap grid3">
 <div><h2>What we believe</h2><p>A team building day should change something at work on Monday. That is why every programme starts with a goal and ends with a debrief.</p></div>
