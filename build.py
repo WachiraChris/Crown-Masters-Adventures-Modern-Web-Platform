@@ -274,6 +274,8 @@ figure{margin:0}
 .cl-track li{flex:none;display:grid;place-items:center;height:68px;min-width:132px;padding:0 24px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#1B2436;font:700 .95rem "Plus Jakarta Sans",sans-serif;letter-spacing:.01em;white-space:nowrap}
 .cl-track img{display:block;height:34px;width:auto;max-width:170px;object-fit:contain;filter:grayscale(1);opacity:.78;transition:filter .25s,opacity .25s}
 .cl-track img.tall{height:50px}.cl-track li:hover img{filter:none;opacity:1}
+.cl-track img,.cl-track li>span{transition:filter .25s,opacity .25s,transform .3s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.cl-track li:hover img,.cl-track li:hover>span{transform:scale(1.25)}.cl-track li:hover{border-color:var(--gold)}}
 .cl-text{margin:14px 0 0;max-width:none}
 @keyframes cl-scroll{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.cl-track{animation:none}.clients{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.cl-track ul[aria-hidden]{display:none}}
