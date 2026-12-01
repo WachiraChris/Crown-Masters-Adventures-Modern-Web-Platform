@@ -756,11 +756,11 @@ def client_strip():
             + confirm("Client names were read from the 'Proud to have served' graphic. Confirm the list and permission to show each brand, and supply original logo files; names without a logo file are shown as text."))
 
 HERO_SLOTS = [  # background slideshow behind the home headline, in order
-    "two teams competing in an outdoor challenge, wide shot showing the venue",
-    "rafting team at Sagana",
-    "a group on the lawn of a lakeside resort",
-    "indoor problem-solving challenge",
-    "venue lawn or main activity area",
+    "a large group in team colours warming up on an open field",
+    "a Crown Masters facilitator leading a group warm-up",
+    "teams playing a partner game on a garden lawn",
+    "a team lined up across a wide venue lawn",
+    "colleagues cheering with arms raised on a sports field",
 ]
 HERO_JS = r"""
 (function(){var d=document,root=d.querySelector('.hero-bg');if(!root)return;
@@ -932,7 +932,7 @@ def team_building(here):
 <div><h1>Corporate team building in Kenya</h1>
 <div class="answer"><p>{B['name']} plans and runs corporate team building events in Kenya. We agree your goals, book a venue that fits your budget from {TOTAL} options, arrange transport and meals, and facilitate indoor, outdoor or adventure activities on the day, for teams from a handful of people to whole companies.</p></div>
 <div class="actions"><a class="btn btn-gold" href="{link('/contact-us/#quote', here)}" data-ev="cta_tb">Request a quote</a><a class="btn btn-line" href="{link('/venues/', here)}">Find a venue</a></div></div>
-{photo("two teams competing in an outdoor challenge, wide shot showing the venue")}
+{photo("teams holding hands in a long chain across a sports field")}
 </div></section>
 
 <section><div class="wrap">
@@ -948,7 +948,7 @@ def team_building(here):
 
 <section><div class="wrap grid2">
 <div><h2>Example one-day programme</h2><p class="muted">A typical day at a venue within two hours of Nairobi. Every programme is agreed with you in advance.</p>
-{photo("facilitator briefing a group before an activity", "wide")}</div>
+{photo("a Crown Masters facilitator briefing a large group", "wide")}</div>
 <ol class="agenda">
 <li><time>7:00</time><span>Coaches leave your office</span></li>
 <li><time>9:00</time><span>Arrival, tea and a welcome briefing</span></li>
@@ -972,7 +972,7 @@ def team_building(here):
 <section><div class="wrap">
 <h2>Photos and video from past events</h2>
 <p class="muted">Hosted on this site, so visitors stay here instead of leaving for Facebook or YouTube.</p>
-<div class="grid3" style="margin-top:20px">{photo("rafting team at Sagana")}{photo("year-end group photo at a Naivasha resort")}{photo("indoor problem-solving challenge")}</div>
+<div class="grid3" style="margin-top:20px">{photo("teams in a chain game on an open field")}{photo("a team photo at the end of the day")}{photo("teams solving a hands-joined challenge on a lawn")}</div>
 </div></section>
 
 {faq_block(TB_FAQ)}
@@ -1039,7 +1039,7 @@ add("/team-building/indoor/", lambda here: sub_page(here, "Indoor team building"
     [("Can you run team building in our own office?", "Yes. A boardroom or open-plan area with the furniture moved back is usually enough for groups of up to about 30; for more people we suggest a hotel hall."),
      ("How long is an indoor session?", "From about two hours for a focused session to a full day with lunch at a venue."),
      ("Is indoor team building cheaper?", "Usually, because there is no venue hire or transport if you use your own space. We quote it per session.")],
-    "indoor problem-solving challenge in a hotel hall", stype="Indoor team building"))
+    "teams solving a hands-joined challenge on a lawn", stype="Indoor team building"))
 
 add("/team-building/outdoor-adventure/", lambda here: sub_page(here, "Outdoor and adventure team building",
     "Outdoor & Adventure Team Building in Kenya | Crown Masters",
@@ -1057,7 +1057,7 @@ add("/team-building/outdoor-adventure/", lambda here: sub_page(here, "Outdoor an
     [("What is the best place for adventure team building near Nairobi?", "Sagana, about two hours north of Nairobi, is the best-known option for rafting and river activities. Naivasha and Hell's Gate are popular for cycling and walking."),
      ("Do staff need to be fit for outdoor team building?", "No. Activities are chosen for the whole group, and every team challenge has roles that suit people who prefer to take it easy."),
      ("What happens if it rains?", "We plan an indoor or covered fallback at every venue, and adjust the timings on the day.")],
-    "a team crossing an obstacle course on a lawn", stype="Outdoor team building"))
+    "a large team lined up in rows for an outdoor game", stype="Outdoor team building"))
 
 add("/team-building/virtual-hybrid/", lambda here: sub_page(here, "Virtual and hybrid team building",
     "Virtual & Hybrid Team Building | Crown Masters Adventures",
@@ -1082,7 +1082,7 @@ add("/team-building/transport-logistics/", lambda here: sub_page(here, "Transpor
     [("What size buses can we hire?", "Our executive transport includes Coaster buses with 22, 28, 30, 31 and 33 seats. Tell us your headcount and route and we match the vehicles to the group."),
      ("Can we book transport without a team building event?", "Yes. Executive transport hire is available on its own for corporate trips and events."),
      ("Do you arrange travel to the coast?", "Yes. For Mombasa and Diani we plan around flights or the SGR train, with road transfers at each end.")],
-    "a coach loading a team outside an office",
+    "buses lined up at the venue as a team arrives",
     flag="The blueprint adds overland trucks and SGR coordination. Confirm which vehicle types the client provides before launch.", stype="Group transport"))
 
 # ---------------- venues directory
@@ -1117,7 +1117,7 @@ def venues(here):
 <div><h1>Venues in Kenya, Tanzania and Uganda</h1>
 <div class="answer"><p>We book and run team building events at {TOTAL} venues across {len(REGIONS)} regions, from day-trip gardens around Nairobi to lakeside resorts in Naivasha, adventure camps in Sagana, Mount Kenya lodges and beach hotels in Mombasa and Diani. Add venues to your quote and we'll check availability and prices for your dates.</p></div>
 <p class="small muted">Venue list last reviewed <time datetime="{UPDATED}">{UPDATED_TEXT}</time>.</p></div>
-{photo("a group on the lawn of a lakeside resort")}
+{photo("a large group on an open venue lawn")}
 </div>
 <div class="wrap" style="margin-top:32px">{drive_chart(here)}</div></section>
 <div class="finder" id="regions"><div class="wrap">
@@ -1216,7 +1216,7 @@ def profile_template(here):
 {confirm("This is a layout template, not a real venue. Each venue gets a page like this once its details and photos are collected. It is set to noindex.")}
 <h1>[Venue name], [Town]</h1>
 <div class="tags"><span class="tag">[Region]</span><span class="tag">[Setting]</span><span class="tag">[Day trip / overnight]</span></div>
-<div class="grid3" style="margin-top:24px">{photo("venue lawn or main activity area", "wide")}{photo("conference hall or indoor breakout room", "wide")}{photo("rooms or dining area", "wide")}</div>
+<div class="grid3" style="margin-top:24px">{photo("a team lined up on a venue lawn", "wide")}{photo("conference hall or indoor breakout room", "wide")}{photo("rooms or dining area", "wide")}</div>
 </div></section>
 <section><div class="wrap grid2">
 <div><h2>About this venue</h2><p>[Two or three sentences: what the venue is like, what it is best for, and how far it is from Nairobi.]</p>
@@ -1252,7 +1252,7 @@ def fitness(here):
 <div><h1>Corporate fitness and wellness programmes</h1>
 <div class="answer"><p>{B['name']} runs corporate fitness programmes at offices in Nairobi and beyond. Our trainers fitness-test every participant, design sessions for your team and lead them on site. All you need is an open space, such as a boardroom, parking area, rooftop or nearby field.</p></div>
 <div class="actions"><a class="btn btn-gold" href="#book" data-ev="cta_fit">Book a trial session</a><a class="btn btn-line" href="{link('/corporate-fitness/wellness-days/', here)}">Wellness days</a></div></div>
-{photo("staff in an office car park doing a group workout")}
+{photo("a group stretching session on an open field")}
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -1267,7 +1267,7 @@ def fitness(here):
 </div></div></section>
 
 <section><div class="wrap grid2">
-<div><h2>Why companies bring fitness to the office</h2><p>Most office staff sit for most of the day, and many cannot fit a gym in around work and Nairobi traffic. Over time that builds an inactive workforce and raises the risk of lifestyle diseases.</p>{photo("before and after a boardroom stretch session", "wide")}</div>
+<div><h2>Why companies bring fitness to the office</h2><p>Most office staff sit for most of the day, and many cannot fit a gym in around work and Nairobi traffic. Over time that builds an inactive workforce and raises the risk of lifestyle diseases.</p>{photo("a team stretching together in rows on a lawn", "wide")}</div>
 <ul style="line-height:2;margin:0">
 <li>No commute to a gym: sessions happen at work</li><li>Colleagues train together and keep each other going</li>
 <li>A fitness test for every participant</li><li>Nutrition guidance alongside the workouts</li>
@@ -1333,7 +1333,7 @@ def wellness(here):
 {confirm("Wellness days and ergonomics talks are proposed in the blueprint. Confirm what the client delivers before publishing.")}
 <div class="answer"><p>A corporate wellness day brings health activities to your office for a day or half day: group workouts led by our trainers, fitness tests for each participant and nutrition guidance, arranged around your team's working hours.</p></div>
 <div class="actions"><a class="btn btn-gold" href="{link('/corporate-fitness/#book', here)}">Plan a wellness day</a></div></div>
-{photo("a wellness day station with staff taking a fitness test")}
+{photo("a group stretching session in team colours")}
 </div></section>
 <section class="band"><div class="wrap">
 <h2>What a wellness day can include</h2>
@@ -1365,6 +1365,13 @@ ARTICLES = [
     ("/blog/team-building-budget-kenya/", "What goes into a team building budget in Kenya",
      "Every cost line explained, so your quote holds no surprises.", "budget"),
 ]
+
+GUIDE_PHOTOS = {  # photo shown on each guide's card on the guides page
+    "/blog/plan-team-building-event-kenya/": "a large team photo on a sports field",
+    "/blog/team-building-venues-near-nairobi/": "buses parked ready to take a team to the venue",
+    "/blog/choose-team-building-company-kenya/": "a facilitator leading a group with arms raised",
+    "/blog/team-building-budget-kenya/": "a big group exercising together on a sports field",
+}
 
 def article(path, title, summary, key):
     def fn(here):
@@ -1441,7 +1448,7 @@ for p, t, s, k in ARTICLES:
     add(p, article(p, t, s, k))
 
 def blog(here):
-    cards = "".join(f'<div class="card link">{photo("article image", "short")}<h3 style="margin-top:16px"><a href="{link(p, here)}">{E(t)}</a></h3><p>{E(s)}</p><p class="meta">Updated {UPDATED_TEXT}</p></div>' for p, t, s, _ in ARTICLES)
+    cards = "".join(f'<div class="card link">{photo(GUIDE_PHOTOS.get(p, "article image"), "short")}<h3 style="margin-top:16px"><a href="{link(p, here)}">{E(t)}</a></h3><p>{E(s)}</p><p class="meta">Updated {UPDATED_TEXT}</p></div>' for p, t, s, _ in ARTICLES)
     body = f"""
 {crumbs([("Home", "/"), ("Guides", here)], here)}
 <section class="page-head"><div class="wrap">
@@ -1513,7 +1520,7 @@ def about(here):
 <div><h1>About {B['name']}</h1>
 <div class="answer"><p>{B['name']} is a corporate team building company based at {E(B['street'])}, Nairobi. We plan and facilitate team building events, book venues across Kenya, Tanzania and Uganda, run corporate fitness programmes, and arrange group transport, getaways and expeditions.</p></div>
 {confirm("Add the year the company started, the founder's name and story, and the size of the team. Google and AI assistants weigh who is behind a business when deciding whom to recommend.")}</div>
-{photo("the Crown Masters team together, smiling, at a venue")}
+{photo("a Crown Masters facilitator leading a large group warm-up")}
 </div></section>
 <section class="band"><div class="wrap grid3">
 <div><h2>What we believe</h2><p>A team building day should change something at work on Monday. That is why every programme starts with a goal and ends with a debrief.</p></div>
@@ -1825,7 +1832,7 @@ def write_inventory():
             title = html.unescape(re.search(r"<title>(.*?)</title>", h).group(1)).replace("|", "\\|")
             notes = len(re.findall(r'class="confirm"', h))
             tags = len(re.findall(r'class="tbc"', h))
-            stand_in = len(re.findall(r'class="ph has-img is-placeholder', h)) + len(re.findall(r'class="hero-slide', h)) * ("hero-note" in h)
+            stand_in = len(re.findall(r'class="ph has-img is-placeholder', h)) + len(re.findall(r'class="hero-slide', h)) * ('class="hero-note"' in h)
             empty = len(re.findall(r'<figure class="ph (?!has-img)', h))
             noindex = "noindex" in re.search(r'<meta name="robots" content="([^"]*)"', h).group(1)
             for i, v in enumerate((notes, tags, stand_in, empty)):
